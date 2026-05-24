@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وزارة الصحة - دولة SM</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #007A5E; color: white; text-align: center; margin: 0; padding: 20px; }
+        .header { margin-bottom: 30px; }
+        .logo { width: 120px; height: 120px; background: white; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #007A5E; font-size: 20px; border: 5px solid #fff; }
+        h1 { font-size: 32px; margin: 10px 0; }
+        .status { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        .open { color: #00FF00; }
+        .btn-container { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        button { padding: 18px 40px; font-size: 22px; cursor: pointer; border: none; border-radius: 12px; background: #fff; color: #007A5E; font-weight: bold; width: 350px; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        button:hover { background: #f0f0f0; transform: scale(1.02); }
+        .form-box { display: none; background: rgba(0,0,0,0.2); padding: 25px; border-radius: 15px; margin-top: 10px; width: 320px; }
+        input { display: block; width: 90%; margin: 10px auto; padding: 12px; border-radius: 8px; border: none; font-size: 16px; }
+        .send-btn { background: #007A5E; color: white; width: 95%; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">شعار الوزارة</div>
+    <h1>وزارة الصحة بدولة SM</h1>
+    <div class="status">حالة الصحة: <span class="open">مفتوح</span></div>
+</div>
+
+<div class="btn-container">
+    <!-- حجز موعد -->
+    <button onclick="toggleForm('form1')">حجز موعد</button>
+    <div id="form1" class="form-box">
+        <input type="text" id="name1" placeholder="الاسم">
+        <input type="number" id="age1" placeholder="العمر">
+        <input type="text" id="discord1" placeholder="حساب الديسكورد">
+        <button class="send-btn" onclick="sendWebhook('حجز موعد', ['name1', 'age1', 'discord1'])">إرسال الموعد</button>
+    </div>
+
+    <!-- طلب تبرع دم -->
+    <button onclick="toggleForm('form2')">طلب تبرع دم</button>
+    <div id="form2" class="form-box">
+        <input type="text" id="blood2" placeholder="فصيلة الدم">
+        <input type="number" id="bags2" placeholder="عدد الأكياس">
+        <input type="text" id="name2" placeholder="الاسم">
+        <button class="send-btn" onclick="sendWebhook('تبرع دم', ['blood2', 'bags2', 'name2'])">إرسال</button>
+    </div>
+
+    <!-- طلب كشف -->
+    <button onclick="toggleForm('form3')">طلب كشف</button>
+    <div id="form3" class="form-box">
+        <input type="text" id="name3" placeholder="الاسم">
+        <input type="number" id="age3" placeholder="العمر">
+        <input type="text" id="ill3" placeholder="ماذا تعاني منه؟">
+        <button class="send-btn" onclick="sendWebhook('طلب كشف', ['name3', 'age3', 'ill3'])">إرسال</button>
+    </div>
+
+    <!-- تقديم -->
+    <button onclick="window.open('https://discord.gg/GD5nn7gTC', '_blank')">تقديم وزارة الصحة</button>
+</div>
+
+<script>
+    function toggleForm(id) {
+        document.querySelectorAll('.form-box').forEach(el => el.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+    }
+
+    async function sendWebhook(type, inputIds) {
+        const webhookURL = "https://discord.com/api/webhooks/1507929682375475240/Z6LLIIePu3kQJ310O0FB2S7G5jQyoUsr0Zj7RET2BZEgnDR4kR_-wSbgQrdvCRx42AzE";
+        
+        let content = `**طلب جديد من وزارة الصحة:**\nنوع الطلب: ${type}\n`;
+        inputIds.forEach(id => {
+            const input = document.getElementById(id);
+            content += `${input.placeholder}: ${input.value}\n`;
+        });
+
+        try {
+            const response = await fetch(webhookURL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ content: content })
+            });
+            if(response.ok) {
+                alert("تم إرسال الطلب إلى الديسكورد بنجاح!");
+            } else {
+                alert("حدث خطأ أثناء الإرسال.");
+            }
+        } catch (error) {
+            alert("فشل الاتصال بالديسكورد.");
+        }
+    }
+</script>
+
+</body>
+</html>
